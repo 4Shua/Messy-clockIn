@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">乱七八糟打卡器</string>
+    <string name="title_activity_main">乱七八糟打卡器</string>
+    <string name="package_name">com.personal.habitcheckin</string>
+    <string name="custom_url_scheme">com.personal.habitcheckin</string>
+</resources>

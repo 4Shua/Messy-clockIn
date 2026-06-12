@@ -1,0 +1,428 @@
+/* 星露谷 · 像素农场主题（风格灵感，非官方素材） */
+
+[data-theme='stardew'] {
+  --font-stardew-title: 'VT323', 'Press Start 2P', 'Microsoft YaHei', sans-serif;
+  --font-stardew-body: 'VT323', 'Microsoft YaHei', sans-serif;
+  --sd-wood: #5c2e0b;
+  --sd-wood-dark: #311502;
+  --sd-parchment: #f3e6c9;
+  --sd-parchment-light: #faf0dc;
+  --sd-text: #4a2306;
+  --sd-gold: #f8c038;
+  --sd-green: #4ca64c;
+  --sd-green-dark: #317831;
+  --sd-energy: #25417f;
+  --sd-shadow: #311502;
+  --sd-frame-inner: #e8d4a8;
+}
+
+[data-theme='stardew'] body {
+  font-family: var(--font-stardew-body);
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--sd-text);
+  image-rendering: pixelated;
+}
+
+[data-theme='stardew'] .app-shell {
+  background-color: var(--sd-parchment);
+  background-image:
+    radial-gradient(rgba(92, 46, 11, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(92, 46, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, #faf0dc 0%, #f3e6c9 50%, #ebd9b5 100%);
+  background-size:
+    4px 4px,
+    8px 8px,
+    auto;
+  box-shadow:
+    inset 0 0 0 6px var(--sd-wood),
+    inset 0 0 0 10px var(--sd-frame-inner),
+    inset 0 0 0 14px var(--sd-wood);
+}
+
+[data-theme='stardew'] h1,
+[data-theme='stardew'] h2,
+[data-theme='stardew'] h3,
+[data-theme='stardew'] .settings-group-leading strong {
+  font-family: var(--font-stardew-title);
+  color: var(--sd-text);
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 rgba(255, 248, 199, 0.6);
+}
+
+[data-theme='stardew'] .page-header h1 {
+  font-size: 26px;
+  color: var(--sd-gold);
+  text-shadow:
+    2px 2px 0 var(--sd-wood-dark),
+    0 0 0 var(--sd-wood);
+}
+
+[data-theme='stardew'] .page-header p,
+[data-theme='stardew'] .habit-meta {
+  color: var(--sd-text);
+  opacity: 0.85;
+}
+
+/* 羊皮纸公告栏卡片 · 双层像素框 */
+[data-theme='stardew'] .habit-card,
+[data-theme='stardew'] .habit-list-item,
+[data-theme='stardew'] .stat-box,
+[data-theme='stardew'] .month-calendar,
+[data-theme='stardew'] .settings-group,
+[data-theme='stardew'] .theme-option,
+[data-theme='stardew'] .empty-state {
+  border-radius: 0;
+  border: 3px solid var(--sd-wood);
+  background-color: var(--sd-parchment-light);
+  background-image:
+    radial-gradient(rgba(92, 46, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 50%,
+      rgba(92, 46, 11, 0.04) 100%
+    );
+  background-size:
+    3px 3px,
+    auto;
+  box-shadow:
+    inset 0 0 0 2px var(--sd-frame-inner),
+    3px 3px 0 var(--sd-shadow);
+  backdrop-filter: none;
+}
+
+[data-theme='stardew'] .habit-card {
+  position: relative;
+  border-left: 5px solid var(--sd-green);
+  overflow: visible;
+}
+
+[data-theme='stardew'] .habit-card-header h3 {
+  font-size: 22px;
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .habit-badge {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  background: var(--sd-parchment) !important;
+  color: var(--sd-text);
+  font-family: var(--font-stardew-body);
+  font-size: 18px;
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+  min-width: 44px;
+  text-align: center;
+}
+
+[data-theme='stardew'] .habit-badge.completed {
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+  min-width: auto;
+  padding: 0;
+}
+
+[data-theme='stardew'] .stardew-gold-star {
+  filter: drop-shadow(2px 2px 0 var(--sd-wood-dark));
+  animation: stardew-star-pop 0.4s ease-out;
+}
+
+@keyframes stardew-star-pop {
+  0% {
+    transform: scale(0.5) rotate(-15deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* 收获浮动 +1 */
+[data-theme='stardew'] .stardew-harvest-fx {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+}
+
+[data-theme='stardew'] .stardew-harvest-fx span {
+  position: absolute;
+  top: 8px;
+  font-family: var(--font-stardew-title);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--sd-green);
+  text-shadow:
+    1px 1px 0 var(--sd-green-dark),
+    2px 2px 0 var(--sd-wood-dark);
+  animation: stardew-harvest-float 0.75s ease-out forwards;
+}
+
+@keyframes stardew-harvest-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.2);
+  }
+}
+
+/* 精力条进度条 */
+[data-theme='stardew'] .progress-track {
+  height: 16px;
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  box-shadow:
+    inset 0 0 0 1px var(--sd-frame-inner),
+    2px 2px 0 var(--sd-shadow);
+  background-color: var(--sd-parchment);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 7px,
+    rgba(92, 46, 11, 0.12) 7px,
+    rgba(92, 46, 11, 0.12) 8px
+  );
+}
+
+[data-theme='stardew'] .progress-fill {
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sd-green) 0,
+    var(--sd-green) 7px,
+    var(--sd-green-dark) 7px,
+    var(--sd-green-dark) 8px
+  ) !important;
+  box-shadow: inset 0 -2px 0 rgba(49, 120, 49, 0.4);
+}
+
+/* 按钮 · 木质点击反馈 */
+[data-theme='stardew'] .primary-btn,
+[data-theme='stardew'] .fab-link {
+  border-radius: 0;
+  border: 3px solid var(--sd-wood);
+  background: var(--sd-energy);
+  color: var(--sd-parchment-light);
+  font-family: var(--font-stardew-title);
+  font-size: 18px;
+  text-transform: none;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+    3px 3px 0 var(--sd-shadow);
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease;
+}
+
+[data-theme='stardew'] .primary-btn:hover:not(:disabled),
+[data-theme='stardew'] .fab-link:hover {
+  filter: brightness(1.08);
+}
+
+[data-theme='stardew'] .primary-btn:active:not(:disabled),
+[data-theme='stardew'] .fab-link:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+    1px 1px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .primary-btn:disabled {
+  opacity: 0.55;
+  background: #6b7280;
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .primary-btn.stardew-done:disabled {
+  opacity: 1;
+  background: var(--sd-green);
+  color: var(--sd-parchment-light);
+  border-color: var(--sd-green-dark);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.15),
+    3px 3px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .habit-card .primary-btn:not(:disabled) {
+  background: var(--sd-energy);
+}
+
+[data-theme='stardew'] .ghost-btn {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  background: var(--sd-parchment);
+  color: var(--sd-text);
+  font-family: var(--font-stardew-title);
+  font-size: 16px;
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease;
+}
+
+[data-theme='stardew'] .ghost-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .ghost-btn.danger {
+  border-color: #8b2500;
+  color: #8b2500;
+}
+
+[data-theme='stardew'] .field input,
+[data-theme='stardew'] .field select {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  background: var(--sd-parchment-light);
+  color: var(--sd-text);
+  font-family: var(--font-stardew-body);
+  font-size: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--sd-frame-inner),
+    2px 2px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .field span {
+  font-family: var(--font-stardew-title);
+  font-size: 16px;
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .weekday-btn {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  background: var(--sd-parchment);
+  color: var(--sd-text);
+  font-family: var(--font-stardew-body);
+  font-size: 16px;
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .weekday-btn.selected {
+  background: var(--sd-gold);
+  border-color: var(--sd-wood);
+  color: var(--sd-text);
+  box-shadow:
+    inset 0 0 0 1px var(--sd-frame-inner),
+    2px 2px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .color-dot {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  box-shadow: 1px 1px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .color-dot.selected {
+  outline: 2px solid var(--sd-gold);
+  outline-offset: 2px;
+}
+
+[data-theme='stardew'] .bottom-nav {
+  border-radius: 0;
+  border-top: 4px solid var(--sd-wood);
+  background: var(--sd-parchment-light);
+  box-shadow:
+    inset 0 2px 0 var(--sd-frame-inner),
+    0 -2px 0 var(--sd-wood-dark);
+  backdrop-filter: none;
+}
+
+[data-theme='stardew'] .bottom-nav-item {
+  border-radius: 0;
+  font-family: var(--font-stardew-title);
+  font-size: 14px;
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .bottom-nav-item.active {
+  background: var(--sd-gold);
+  border: 2px solid var(--sd-wood);
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .stat-value {
+  font-family: var(--font-stardew-title);
+  font-size: 28px;
+  color: var(--sd-gold);
+  text-shadow: 2px 2px 0 var(--sd-wood-dark);
+}
+
+[data-theme='stardew'] .stat-label {
+  font-family: var(--font-stardew-body);
+  color: var(--sd-text);
+}
+
+/* 日历 */
+[data-theme='stardew'] .calendar-cell {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  font-family: var(--font-stardew-body);
+  font-size: 14px;
+  box-shadow: 1px 1px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .calendar-cell.completed {
+  background: var(--sd-green);
+  color: var(--sd-parchment-light);
+  box-shadow:
+    inset 0 0 0 1px var(--sd-green-dark),
+    1px 1px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .calendar-cell.partial {
+  background: var(--sd-gold);
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .calendar-cell.missed {
+  background: var(--sd-parchment);
+  color: rgba(74, 35, 6, 0.5);
+  border-style: dashed;
+}
+
+[data-theme='stardew'] .calendar-weekdays span {
+  font-family: var(--font-stardew-title);
+  color: var(--sd-text);
+}
+
+[data-theme='stardew'] .text-link {
+  color: var(--sd-green-dark);
+  font-family: var(--font-stardew-title);
+}
+
+[data-theme='stardew'] .hint,
+[data-theme='stardew'] .form-error {
+  border-radius: 0;
+  border: 2px solid var(--sd-wood);
+  box-shadow: 2px 2px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .theme-option.selected {
+  border-color: var(--sd-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--sd-gold),
+    3px 3px 0 var(--sd-shadow);
+}
+
+[data-theme='stardew'] .version-tag {
+  font-family: var(--font-stardew-body);
+  color: var(--sd-text);
+  opacity: 0.6;
+}
+
+[data-theme='stardew'] .stardew-icon {
+  display: block;
+  image-rendering: pixelated;
+}

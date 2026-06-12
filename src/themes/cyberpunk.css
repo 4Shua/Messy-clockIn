@@ -1,0 +1,308 @@
+/* 霓虹夜城 · 赛博朋克灵感主题（非官方素材） */
+
+[data-theme='cyberpunk'] {
+  --font-cyber-display: 'Orbitron', 'Rajdhani', 'Microsoft YaHei', sans-serif;
+  --font-cyber-body: 'Rajdhani', 'Microsoft YaHei', sans-serif;
+  --font-cyber-mono: 'Share Tech Mono', 'Consolas', monospace;
+  --clip-cyber: polygon(
+    0 8px,
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%
+  );
+}
+
+[data-theme='cyberpunk'] body {
+  font-family: var(--font-cyber-body);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+[data-theme='cyberpunk'] .app-shell {
+  position: relative;
+  background-color: var(--color-bg-shell);
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 0, 85, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #0a0a0f 0%, #050508 100%);
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto,
+    auto;
+}
+
+[data-theme='cyberpunk'] .app-shell::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  opacity: 0.35;
+  z-index: 9999;
+}
+
+[data-theme='cyberpunk'] h1,
+[data-theme='cyberpunk'] h2,
+[data-theme='cyberpunk'] h3,
+[data-theme='cyberpunk'] .settings-group-leading strong {
+  font-family: var(--font-cyber-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px rgba(0, 240, 255, 0.5),
+    0 0 20px rgba(255, 0, 85, 0.25);
+}
+
+[data-theme='cyberpunk'] .page-header h1 {
+  font-size: 18px;
+}
+
+[data-theme='cyberpunk'] .habit-card,
+[data-theme='cyberpunk'] .habit-list-item,
+[data-theme='cyberpunk'] .stat-box,
+[data-theme='cyberpunk'] .month-calendar,
+[data-theme='cyberpunk'] .settings-group,
+[data-theme='cyberpunk'] .theme-option {
+  clip-path: var(--clip-cyber);
+  border-radius: 0;
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  box-shadow:
+    0 0 12px rgba(0, 240, 255, 0.15),
+    inset 0 0 20px rgba(0, 240, 255, 0.03);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='cyberpunk'] .habit-card,
+[data-theme='cyberpunk'] .habit-list-item {
+  border-left: 3px solid var(--color-neon-magenta, #ff0055);
+}
+
+[data-theme='cyberpunk'] .primary-btn,
+[data-theme='cyberpunk'] .fab-link {
+  clip-path: var(--clip-cyber);
+  border-radius: 0;
+  border: none;
+  background: var(--color-neon-yellow, #fcee0a);
+  color: #0a0a0f;
+  font-family: var(--font-cyber-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 16px rgba(252, 238, 10, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+[data-theme='cyberpunk'] .primary-btn:hover:not(:disabled),
+[data-theme='cyberpunk'] .fab-link:hover {
+  box-shadow:
+    0 0 24px rgba(252, 238, 10, 0.65),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='cyberpunk'] .primary-btn:active:not(:disabled),
+[data-theme='cyberpunk'] .fab-link:active {
+  transform: scale(0.98);
+}
+
+[data-theme='cyberpunk'] .ghost-btn {
+  clip-path: var(--clip-cyber);
+  border-radius: 0;
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  font-family: var(--font-cyber-display);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+[data-theme='cyberpunk'] .ghost-btn.danger {
+  border-color: var(--color-neon-magenta, #ff0055);
+  color: var(--color-neon-magenta, #ff0055);
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.25);
+}
+
+[data-theme='cyberpunk'] .progress-track {
+  height: 10px;
+  border-radius: 0;
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  background: #0a0a12;
+  box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.15);
+}
+
+[data-theme='cyberpunk'] .progress-fill {
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-neon-magenta, #ff0055),
+    var(--color-neon-yellow, #fcee0a)
+  ) !important;
+  box-shadow: 0 0 12px rgba(252, 238, 10, 0.5);
+}
+
+[data-theme='cyberpunk'] .habit-badge {
+  border-radius: 0;
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  font-family: var(--font-cyber-mono);
+  font-size: 13px;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+[data-theme='cyberpunk'] .habit-badge.completed {
+  background: var(--color-neon-yellow, #fcee0a) !important;
+  color: #0a0a0f !important;
+  border-color: var(--color-neon-yellow, #fcee0a);
+  box-shadow: 0 0 12px rgba(252, 238, 10, 0.5);
+}
+
+[data-theme='cyberpunk'] .field input,
+[data-theme='cyberpunk'] .field select {
+  border-radius: 0;
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  font-family: var(--font-cyber-mono);
+  font-size: 15px;
+  box-shadow:
+    inset 0 0 12px rgba(0, 240, 255, 0.08),
+    0 0 8px rgba(0, 240, 255, 0.1);
+}
+
+[data-theme='cyberpunk'] .field span {
+  font-family: var(--font-cyber-display);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-neon-cyan, #00f0ff);
+}
+
+[data-theme='cyberpunk'] .weekday-btn {
+  border-radius: 0;
+  clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+  border: 1px solid var(--color-neon-cyan, #00f0ff);
+  font-family: var(--font-cyber-display);
+  font-size: 9px;
+}
+
+[data-theme='cyberpunk'] .weekday-btn.selected {
+  background: var(--color-neon-yellow, #fcee0a);
+  border-color: var(--color-neon-yellow, #fcee0a);
+  color: #0a0a0f;
+  box-shadow: 0 0 12px rgba(252, 238, 10, 0.5);
+}
+
+[data-theme='cyberpunk'] .color-dot {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='cyberpunk'] .color-dot.selected {
+  border-color: var(--color-neon-yellow, #fcee0a);
+  box-shadow: 0 0 12px var(--color-neon-yellow, #fcee0a);
+}
+
+[data-theme='cyberpunk'] .bottom-nav {
+  border-radius: 0;
+  border-top: 1px solid var(--color-neon-magenta, #ff0055);
+  box-shadow:
+    0 -4px 24px rgba(255, 0, 85, 0.2),
+    0 0 40px rgba(0, 240, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme='cyberpunk'] .bottom-nav-item {
+  border-radius: 0;
+  font-family: var(--font-cyber-display);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='cyberpunk'] .bottom-nav-icon {
+  font-size: 16px;
+  color: var(--color-neon-cyan, #00f0ff);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+[data-theme='cyberpunk'] .bottom-nav-item.active {
+  border: 1px solid var(--color-neon-yellow, #fcee0a);
+  box-shadow:
+    0 0 16px rgba(252, 238, 10, 0.35),
+    inset 0 0 12px rgba(252, 238, 10, 0.08);
+}
+
+[data-theme='cyberpunk'] .bottom-nav-item.active .bottom-nav-icon {
+  color: var(--color-neon-yellow, #fcee0a);
+  text-shadow: 0 0 12px rgba(252, 238, 10, 0.8);
+}
+
+[data-theme='cyberpunk'] .stat-value {
+  font-family: var(--font-cyber-mono);
+  font-size: 22px;
+  text-shadow: 0 0 12px rgba(252, 238, 10, 0.6);
+}
+
+[data-theme='cyberpunk'] .calendar-cell {
+  border-radius: 0;
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+[data-theme='cyberpunk'] .calendar-cell.completed,
+[data-theme='cyberpunk'] .calendar-cell.partial,
+[data-theme='cyberpunk'] .calendar-cell.missed {
+  box-shadow: 0 0 8px currentColor;
+}
+
+[data-theme='cyberpunk'] .settings-group {
+  border-color: var(--color-neon-magenta, #ff0055);
+}
+
+[data-theme='cyberpunk'] .theme-option.selected {
+  border-color: var(--color-neon-yellow, #fcee0a);
+  box-shadow: 0 0 16px rgba(252, 238, 10, 0.25);
+}
+
+[data-theme='cyberpunk'] .text-link {
+  font-family: var(--font-cyber-display);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neon-cyan, #00f0ff);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+[data-theme='cyberpunk'] .hint,
+[data-theme='cyberpunk'] .form-error {
+  border-radius: 0;
+  border: 1px solid currentColor;
+}
+
+[data-theme='cyberpunk'] .habit-meta,
+[data-theme='cyberpunk'] .page-header p {
+  font-family: var(--font-cyber-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+[data-theme='cyberpunk'] .version-tag {
+  font-family: var(--font-cyber-mono);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
